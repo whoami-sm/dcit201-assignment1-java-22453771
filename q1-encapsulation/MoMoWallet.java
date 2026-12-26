@@ -1,6 +1,6 @@
 public class MoMoWallet {
     private String ownerName;
-    private String phoneNumber;
+    private final String phoneNumber;
     private String pin;
     private double balance;
     private double withdrawnToday;
@@ -117,18 +117,17 @@ public class MoMoWallet {
         return balance;
     }
 
-    public double getWithdrawnToday() {
-        return withdrawnToday;
-    }
-
     public int getTransactionCount() {
         return transactionCount;
     }
 
+    // keep the first 3 and the last 3 digits, hide the middle 4
+    public String getMaskedPhone() {
+        return phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
+    }
+
     @Override
     public String toString() {
-        // keep the first 3 and the last 3 digits, hide the middle 4
-        String maskedPhone = phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
-        return ownerName + " (" + maskedPhone + "): GHS " + String.format("%.2f", balance);
+        return ownerName + " (" + getMaskedPhone() + "): GHS " + String.format("%.2f", balance);
     }
 }

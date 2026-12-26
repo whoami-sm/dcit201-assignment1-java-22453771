@@ -65,8 +65,8 @@ public class WalletTest {
     static void printWallet (MoMoWallet wallet) {
         System.out.println("Owner: " + wallet.getOwnerName());
         System.out.println("Phone number: " + wallet.getPhoneNumber());
+        System.out.println("Masked phone number: " + wallet.getMaskedPhone());
         System.out.println("Balance: " + wallet.getBalance());
-        System.out.println("Withdrawn today: " + wallet.getWithdrawnToday());
         System.out.println("Transactions: " + wallet.getTransactionCount());
         System.out.println();
     }

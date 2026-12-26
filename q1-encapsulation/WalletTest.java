@@ -54,6 +54,11 @@ public class WalletTest {
         System.out.println("Kofi withdraws 100 with old pin: " + kofi.withdraw(100, "2222"));
         System.out.println("Kofi withdraws 100 with new pin: " + kofi.withdraw(100, "3333"));
         printWallet(kofi);
+
+        // testing toString
+        System.out.println("Printing the wallets with toString");
+        System.out.println(ama);
+        System.out.println(kofi);
     }
 
     // prints the details of a wallet using only its getters

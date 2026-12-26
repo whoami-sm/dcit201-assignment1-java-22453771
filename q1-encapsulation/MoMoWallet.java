@@ -124,4 +124,11 @@ public class MoMoWallet {
     public int getTransactionCount() {
         return transactionCount;
     }
+
+    @Override
+    public String toString() {
+        // keep the first 3 and the last 3 digits, hide the middle 4
+        String maskedPhone = phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
+        return ownerName + " (" + maskedPhone + "): GHS " + String.format("%.2f", balance);
+    }
 }
